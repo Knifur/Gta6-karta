@@ -11,7 +11,7 @@ The map interface is in Swedish.
 ## Features
 
 - **17 guided adventures** that take you through each step in order, with directions for every stop
-- **21 checklists** covering safes and their codes, hidden cash, bank and store robberies, jewelry heists, gang operations, cocaine flamingos, collector cards, ATMs, unique weapons, luxury watches, gold doubloons, meteorites, easter eggs and where to sell your loot
+- **22 checklists** covering safes and their codes, hidden cash, bank and store robberies, jewelry heists, gang operations, cocaine flamingos, collector cards, ATMs, unique weapons, luxury watches, gold doubloons, meteorites, shipwrecks, buried treasure, tattoo magazines, easter eggs and where to sell your loot
 - **More than 2,000 marked locations**, plus over 1,000 store and building names that appear as you zoom in
 - **Progress saved in your browser**, so completed steps stay crossed out the next time you visit
 - **Built for phones** with a bottom sheet you can drag, plus light and dark themes
