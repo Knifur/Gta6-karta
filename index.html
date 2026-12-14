@@ -176,6 +176,7 @@ set(c);b.addEventListener("click",function(){set(!s.classList.contains("closed")
   .steps .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .steps li.cur .d{-webkit-line-clamp:unset;display:block}
   #sheet{border-top:0!important;border-radius:18px 18px 0 0;z-index:1002!important;max-height:70dvh!important;padding:22px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -8px 28px rgba(0,0,0,.35)!important;background:var(--panel)!important}
+  #sheet .grip{position:absolute;top:0;left:0;right:64px;height:34px;touch-action:none;cursor:grab}
   #sheet::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--mute) 55%,transparent)}
   #sheet b{display:block;font-size:17px;line-height:1.3;margin:0 0 6px}
   #sheet #shclose{width:44px;height:44px;border-radius:50%!important;margin:-6px -4px 4px 10px}
@@ -334,10 +335,22 @@ function closeSheet() { const sh = document.getElementById("sheet"); sh.hidden =
 function openSheet(i) {
   const it = items[i]; if (!it) return; sheetI = i;
   const sh = document.getElementById("sheet");
-  sh.innerHTML = `<button type="button" id="shclose" aria-label="Stäng" style="float:right;min-height:40px;min-width:40px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">✕</button>` + popup(it.q, it.s, it.n, i);
+  sh.innerHTML = `<div class="grip" aria-hidden="true"></div><button type="button" id="shclose" aria-label="Stäng" style="float:right;min-height:40px;min-width:40px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">✕</button>` + popup(it.q, it.s, it.n, i);
   sh.hidden = false; sh.scrollTop = 0; document.body.classList.add("sheet-open");
   document.getElementById("shclose").onclick = closeSheet;
 }
+{ const sh = document.getElementById("sheet");
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sh.hidden) closeSheet(); });
+  map.on("click", () => { if (!sh.hidden) closeSheet(); });
+  let y0 = null, dy = 0;
+  sh.addEventListener("pointerdown", e => { if (!e.target.closest(".grip")) return;
+    y0 = e.clientY; dy = 0; sh.setPointerCapture(e.pointerId); sh.style.transition = "none"; });
+  sh.addEventListener("pointermove", e => { if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0); sh.style.transform = dy ? `translateY(${dy}px)` : ""; });
+  const end = () => { if (y0 === null) return; y0 = null; sh.style.transition = "transform .2s ease";
+    if (dy > 60 || dy < 6) closeSheet();
+    sh.style.transform = ""; };
+  sh.addEventListener("pointerup", end); sh.addEventListener("pointercancel", end); }
 
 let curQ = null, items = [], nextLine = null;
 const guideOn = () => curQ && !isList(curQ);
@@ -449,7 +462,7 @@ function show(id) {
     const pk = it.s.x + "," + it.s.y;
     if (g && byPos[pk]) { byPos[pk].g.push(i); markers.push(byPos[pk]); return; }
     const p = ll(it.s.x, it.s.y);
-    const m = big ? L.circleMarker(p, {renderer: cv, radius: 8, color: "#fff", weight: 2, fillColor: col(it.q.c), fillOpacity: .95, dashArray: it.s.a ? "3 3" : null})
+    const m = big ? L.circleMarker(p, {renderer: cv, bubblingMouseEvents: false, radius: 8, color: "#fff", weight: 2, fillColor: col(it.q.c), fillOpacity: .95, dashArray: it.s.a ? "3 3" : null})
                   : L.marker(p, {icon: pinIcon(it.n, it.q.c, it.s.a, false, !!it.done), title: it.label});
     const k = {m, n: it.n, c: it.q.c, a: it.s.a, cv: big, g: [i], dx: 0};
     if (!curQ) { const near = markers.filter(o => o && Math.hypot(items[o.g[0]].s.x - it.s.x, items[o.g[0]].s.y - it.s.y) < 14).length; if (near) { k.dx = 26 * near; m.setIcon(pinIcon(it.n, it.q.c, it.s.a, false, !!it.done, k.dx)); } }
@@ -512,7 +525,7 @@ hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end);
 })();
 </script>
 <script>
-(function(){const V="1e0f5ce220",NB="__"+"BUILD__",t0=Date.now();let shown=false,last=0;
+(function(){const V="e4f0b2d6f4",NB="__"+"BUILD__",t0=Date.now();let shown=false,last=0;
 function check(){if(shown||document.hidden||V===NB||Date.now()-t0<30000||Date.now()-last<60000)return;last=Date.now();
 fetch("version.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!==V)show();}).catch(()=>{});}
 function show(){shown=true;const b=document.createElement("button");b.type="button";b.id="upd";b.textContent="Kartan är uppdaterad – tryck för att ladda om";
