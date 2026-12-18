@@ -215,7 +215,7 @@ const lsGet = k => { if (k in MEM) return MEM[k]; try { return localStorage.getI
 const lsSet = (k, v) => { MEM[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) {} };
 const lsObj = k => { try { const o = JSON.parse(lsGet(k) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
 
-const LISTS = ["valuable","shops","banks","cashpk","flamingo","cards","tattoos","atms","kitty","uweapons","watches","doubloons","eggs","safes","small","allsafes","meteor","treasure","wrecks","smash","gangs","fences"];
+const LISTS = ["valuable","shops","banks","cashpk","flamingo","cards","tattoos","atms","kitty","uweapons","watches","doubloons","eggs","safes","small","allsafes","meteor","treasure","wrecks","smash","gangs","fences","cars","scoop","bret"];
 const isList = q => LISTS.includes(q.id);
 const DONE = lsObj("gta6done");
 const isDone = q => !isList(q) && (q.id in DONE ? !!DONE[q.id] : !!q.done);
@@ -525,7 +525,7 @@ hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end);
 })();
 </script>
 <script>
-(function(){const V="e4f0b2d6f4",NB="__"+"BUILD__",t0=Date.now();let shown=false,last=0;
+(function(){const V="1b62d931c2",NB="__"+"BUILD__",t0=Date.now();let shown=false,last=0;
 function check(){if(shown||document.hidden||V===NB||Date.now()-t0<30000||Date.now()-last<60000)return;last=Date.now();
 fetch("version.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!==V)show();}).catch(()=>{});}
 function show(){shown=true;const b=document.createElement("button");b.type="button";b.id="upd";b.textContent="Kartan är uppdaterad – tryck för att ladda om";
